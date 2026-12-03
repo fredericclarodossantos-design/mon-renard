@@ -1,4 +1,4 @@
-const C="renard-v1",F=["./","index.html","jeux.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
+const C="renard-v2",F=["./","index.html","jeux.html","play.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener("activate",e=>e.waitUntil(clients.claim()));
 self.addEventListener("fetch",e=>{if(e.request.method!="GET"||!e.request.url.startsWith(self.registration.scope))return;
