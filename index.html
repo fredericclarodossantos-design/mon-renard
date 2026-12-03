@@ -22,4 +22,4 @@ async function save(v,keep){if(busy||!ref)return;busy=true;try{await ref.set({po
 $("win").onclick=()=>save(p+2,p);$("lose").onclick=()=>save(Math.max(0,p-1),p);$("undo").onclick=()=>save(prev,null);$("fox").onclick=jump;
 show();
 try{const d=JSON.parse(localStorage.getItem("renard"))||{};p=Number(d.points)||0;prev=typeof d.prev=="number"?d.prev:null;ref={set:async v=>localStorage.setItem("renard",JSON.stringify(v))};$("win").disabled=$("lose").disabled=false;$("msg").textContent="";show()}catch(e){$("msg").textContent="Ce navigateur ne permet pas de garder les points."}
-</script></body></html>
+</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script></body></html>

@@ -46,4 +46,4 @@ prev.onclick=()=>{off--;extra=0;draw()};next.onclick=()=>{off++;extra=0;draw()};
 document.getElementById("print").onclick=()=>{document.querySelectorAll("section").forEach(s=>s.classList.toggle("off",!!what.value&&s.id!==what.value));window.print()};
 window.onafterprint=()=>document.querySelectorAll(".off").forEach(s=>s.classList.remove("off"));
 draw();
-</script></body></html>
+</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script></body></html>
